@@ -44,11 +44,4 @@ public class Client {
 	@JsonIgnore
 	@OneToMany(mappedBy="client", cascade=CascadeType.ALL)
 	private List<Booking> bookings;
-
-	public ClientDto toDto() {
-		final String date = this.joinDate.toString();
-		final String clientTypeDescription = this.clientType.getDescription();
-
-		return new ClientDto(this.name, this.lastName, date, clientTypeDescription);
-	}
 }

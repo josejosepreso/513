@@ -21,10 +21,7 @@ public class ClientService {
 	private ClientTypeRepository clientTypeRepository;
 
 	public List<ClientDto> getAll() {
-		return this.clientRepository.findAll()
-			.stream()
-			.map(Client::toDto)
-			.toList();
+		return this.clientRepository.findAll().stream().map(ClientDto::new).toList();
 	}
 
 	public void create(ClientDto dto) {
@@ -45,8 +42,6 @@ public class ClientService {
 	}
 
 	public ClientDto getById(int id) {
-		return this.clientRepository.findById(id)
-			.map(client -> client.toDto())
-			.orElse(null);
+		return this.clientRepository.findById(id).map(ClientDto::new).orElse(null);
 	}
 }

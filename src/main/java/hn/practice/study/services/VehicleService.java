@@ -20,10 +20,7 @@ public class VehicleService {
 	private VehicleTypeRepository vehicleTypeRepository;
 
 	public List<VehicleDto> getAll() {
-		return this.vehicleRepository.findAll()
-			.stream()
-			.map(Vehicle::toDto)
-			.toList();
+		return this.vehicleRepository.findAll().stream().map(VehicleDto::new).toList();
 	}
 
 	public void create(VehicleDto dto) {
@@ -44,8 +41,6 @@ public class VehicleService {
 	}
 
 	public VehicleDto getById(int id) {
-		return this.vehicleRepository.findById(id)
-			.map(vehicle -> vehicle.toDto())
-			.orElse(null);
+		return this.vehicleRepository.findById(id).map(VehicleDto::new).orElse(null);
 	}
 }
