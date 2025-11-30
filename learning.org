@@ -1,0 +1,52 @@
+#+title: Java SpringBoot
+
+* @ManyToOne -- MUCHOS
+- Se usa en la entidad **“muchos”** de la relación.
+- Indica que muchos registros de esta entidad están relacionados con un registro de otra entidad.
+
+**Ejemplo:** Un Cliente puede tener muchos Pedidos. Entonces, en la entidad Pedido:
+
+#+begin_src java
+@Entity
+public class Pedido {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String descripcion;
+
+    @ManyToOne
+    @JoinColumn(name = "cliente_id") // clave foránea en la tabla Pedido
+    private Cliente cliente;
+}
+#+end_src
+
+- @JoinColumn define la columna que actúa como foreign key.
+
+* @OneToMany -- UNO
+- Se usa en la entidad **“uno”** de la relación.
+- Indica que un registro de esta entidad tiene muchos registros relacionados en otra tabla.
+- Suele usarse con mappedBy para indicar que la relación está mapeada por la otra entidad.
+  - mappedBy debe contener el nombre del atributo (case sensitive) Java en la entidad Booking, NO el nombre de la columna en la base de datos
+
+Continuando con el ejemplo anterior, en la entidad Cliente:
+
+#+begin_src java
+@Entity
+public class Cliente {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String nombre;
+
+    @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Pedido> pedidos;
+
+    // getters y setters
+}
+#+end_src
+
+- mappedBy = "cliente" indica que la relación es gestionada por el atributo cliente en Pedido.
+- cascade = CascadeType.ALL hace que las operaciones en Cliente se propaguen a Pedido.
+- orphanRemoval = true elimina automáticamente los pedidos que ya no estén asociados a ningún cliente.

@@ -1,0 +1,10 @@
+$ docker pull postgres:15.15-trixie
+
+$ docker run -e POSTGRES_USER=admin -e POSTGRES_DB=db -e POSTGRES_PASSWORD=admin -p 5432:5432 -v postgres-data:/var/lib/postgresql/data <image_id>
+
+$ docker ps
+
+$ docker port <container_id>
+
+$ docker exec -it <container_id> bash
+	$ psql -U admin -d db -p 5432
